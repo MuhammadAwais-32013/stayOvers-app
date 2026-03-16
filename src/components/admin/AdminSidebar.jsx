@@ -106,7 +106,7 @@ const AdminSidebar = () => {
         </div>
         <button
           onClick={handleLogout}
-          className={`flex items-center w-full p-2.5 text-red-400 hover:bg-red-950/30 hover:text-red-300 rounded-lg transition-colors ${collapsed ? 'justify-center' : ''}`}
+          className={`flex items-center w-full p-2.5 text-red-400 hover:bg-red-950/30 hover:text-red-300 rounded-lg transition-colors cursor-pointer ${collapsed ? 'justify-center' : ''}`}
         >
           <LogOut size={18} className={collapsed ? '' : 'mr-3'} />
           {!collapsed && <span className="text-sm font-medium">Log Out</span>}

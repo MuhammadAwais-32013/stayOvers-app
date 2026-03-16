@@ -26,6 +26,20 @@ const StaysPage = () => {
     minRating: 0
   });
 
+  // Read URL params on mount (e.g. ?category=Twin+Beds)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('category');
+      if (cat) {
+        setFilters(prev => ({
+          ...prev,
+          propertyTypes: [cat]
+        }));
+      }
+    }
+  }, []);
+
   // Fetch all approved properties from DB once
   useEffect(() => {
     const fetchProperties = async () => {
@@ -64,8 +78,10 @@ const StaysPage = () => {
       if (price < filters.priceRange[0] || price > filters.priceRange[1]) {
         return false;
       }
-      if (filters.propertyTypes.length > 0 && !filters.propertyTypes.includes(stay.category || stay.type)) {
-        return false;
+      if (filters.propertyTypes.length > 0) {
+        const stayCat = (stay.category || stay.type || '').toLowerCase();
+        const matchesCategory = filters.propertyTypes.some(type => stayCat === type.toLowerCase());
+        if (!matchesCategory) return false;
       }
       if (filters.amenities.length > 0 && Array.isArray(stay.amenities)) {
         const stayAmenities = stay.amenities.map(a => typeof a === 'string' ? a.toLowerCase() : (a.name || '').toLowerCase());

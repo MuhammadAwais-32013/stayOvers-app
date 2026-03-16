@@ -11,7 +11,13 @@ export default function PublicLayout({ children }) {
 
     // Hide public chrome for hosts (they use HostPortal sidebar)
     const isHost = isAuthenticated && profile?.user_type === 'host';
-    const isHostRoute = ['/host-dashboard', '/manage-property', '/profile'].some(r => pathname.startsWith(r));
+    const hostRoutes = ['/host-dashboard', '/manage-property', '/profile'];
+
+    // Check if current path exact-matches or is a sub-route of a host route
+    const isHostRoute = hostRoutes.some(r => pathname === r || pathname.startsWith(`${r}/`));
+
+    // BUT profile is also a host route. We hide chrome ONLY when a host is ON a host route.
+    // When they are on '/', isHostRoute is false, so hideChrome is false -> they see the header!
     const hideChrome = isHost && isHostRoute;
 
     return (

@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
     LayoutDashboard, Home, Calendar, Plus,
     LogOut, ChevronLeft, ChevronRight,
-    Menu, X, Building2, User
+    Menu, X, Building2, User, ExternalLink
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -25,10 +25,10 @@ const HostSidebar = () => {
 
     const navItems = [
         { path: '/host-dashboard', label: 'Dashboard', icon: LayoutDashboard },
-        { path: '/host-dashboard/properties', label: 'My Properties', icon: Home },
         { path: '/host-dashboard/bookings', label: 'Bookings', icon: Calendar },
         { path: '/manage-property/new', label: 'Add Property', icon: Plus },
         { path: '/profile', label: 'Profile', icon: User },
+        { path: '/', label: 'Home', icon: ExternalLink, external: true },
     ];
 
     const SidebarContent = () => (
@@ -61,6 +61,7 @@ const HostSidebar = () => {
                         <Link
                             key={item.path}
                             href={item.path}
+                            target={item.external ? '_blank' : undefined}
                             onClick={() => setMobileOpen(false)}
                             className={`flex items-center p-3 rounded-lg transition-all duration-200 group relative ${isActive
                                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'

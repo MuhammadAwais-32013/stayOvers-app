@@ -5,15 +5,24 @@ import { motion } from 'framer-motion';
 import { Home, TreePine, Crown, Castle, Waves, Building } from 'lucide-react';
 import { toast } from '@/components/ui/use-toast';
 
+import { useRouter } from 'next/navigation';
+
 const CategorySection = () => {
+  const router = useRouter();
+
   const categories = [
     {
-      name: 'Cabins & Cottages',
+      name: 'Twin Beds',
       icon: Home,
       color: 'from-blue-400 to-cyan-400'
     },
     {
-      name: 'Treehouses & Glamps',
+      name: 'Majestic & Unique',
+      icon: Castle,
+      color: 'from-orange-400 to-red-400'
+    },
+    {
+      name: 'Cabins & Cottages',
       icon: TreePine,
       color: 'from-green-400 to-emerald-400'
     },
@@ -21,11 +30,6 @@ const CategorySection = () => {
       name: 'Luxury Villas',
       icon: Crown,
       color: 'from-purple-400 to-pink-400'
-    },
-    {
-      name: 'Majestic & Unique',
-      icon: Castle,
-      color: 'from-orange-400 to-red-400'
     },
     {
       name: 'Waterfront',
@@ -40,9 +44,14 @@ const CategorySection = () => {
   ];
 
   const handleCategoryClick = (category) => {
-    toast({
-      title: "🚧 This feature isn't implemented yet—but don't worry! You can request it in your next prompt! 🚀"
-    });
+    // Map UI names to DB names if needed
+    let dbCategory = category;
+    if (category === 'Majestic & Unique') {
+      dbCategory = 'Majestic & Unique'; // DB spelling
+    } else if (category === 'Twin Beds') {
+      dbCategory = 'Twin beds'; // DB spelling
+    }
+    router.push(`/stays?category=${encodeURIComponent(dbCategory)}`);
   };
 
   return (
@@ -74,7 +83,7 @@ const CategorySection = () => {
               whileHover={{ scale: 1.05, y: -5 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handleCategoryClick(category.name)}
-              className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
+              className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer"
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
               <div className="relative z-10">

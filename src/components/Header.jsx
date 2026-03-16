@@ -59,9 +59,12 @@ const Header = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'Stays', path: '/stays' }, // Updated link path
-    { name: 'Blogs', path: '/blogs' }, // Assuming this route might be added later, kept for consistency
-    { name: 'Add-ons', path: '/add-ons' },
+    // Only show Stays and Add-ons if NOT a host
+    ...(profile?.user_type !== 'host' ? [
+      { name: 'Stays', path: '/stays' },
+      { name: 'Add-ons', path: '/add-ons' }
+    ] : []),
+    { name: 'Blogs', path: '/blogs' },
   ];
 
   return (
